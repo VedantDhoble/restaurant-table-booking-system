@@ -25,3 +25,34 @@ Enterprise-level restaurant table booking system built with Spring Boot and Reac
 - Maven 3.5+
 - MySQL 8.0
 - Node.js 16+
+
+## 📁 Project Structure
+restaurant-table-booking-system/
+├── backend/ # Spring Boot REST API
+├── frontend/ # React Application
+├── docs/ # Documentation
+└── README.md # This file
+
+## 📁 Backend Structure
+backend/
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── yourcompany/
+│   │   │           └── restaurantbooking/
+│   │   │               ├── RestaurantBookingApplication.java
+│   │   │               ├── controller/
+│   │   │               ├── service/
+│   │   │               ├── repository/
+│   │   │               ├── entity/
+│   │   │               ├── dto/
+│   │   │               ├── config/
+│   │   │               ├── security/
+│   │   │               └── exception/
+│   │   └── resources/
+│   │       ├── application.properties
+│   │       ├── application-dev.properties
+│   │       └── application-prod.properties
+│   └── test/
+└── pom.xml 
