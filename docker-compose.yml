@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  
+  mysql:
+    image: mysql:8.0
+    container_name: restaurant-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 2003
+      MYSQL_DATABASE: restaurant_booking
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  backend:
+    build: ./backend
+    container_name: restaurant-backend
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/restaurant_booking
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 2003
+    volumes:
+      - ./logs:/logs
+
+volumes:
+  mysql-data:
